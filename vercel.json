@@ -1,0 +1,15 @@
+{
+  "buildCommand": "python manage.py migrate && python manage.py collectstatic --noinput",
+  "builds": [
+    {
+      "src": "jitesh_interiors/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "jitesh_interiors/wsgi.py"
+    }
+  ]
+}
