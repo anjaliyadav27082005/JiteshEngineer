@@ -111,6 +111,9 @@ class CreateQuoteTests(TestCase):
         self.assertContains(page, 'alt="Featured project"')
         self.assertContains(page, "Construction")
         self.assertContains(page, "A family home planned for comfortable everyday living.")
+        self.assertContains(page, 'data-lightbox-image')
+        self.assertContains(page, '<dialog class="lightbox"')
+        self.assertContains(page, 'data-lightbox-next')
         self.assertContains(page, "data-hero-slide")
         self.assertContains(page, "data-slide-next")
 
