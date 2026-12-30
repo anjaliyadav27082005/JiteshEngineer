@@ -70,10 +70,17 @@ if DATABASE_URL:
         )
     }
 else:
+if os.environ.get("VERCEL"):
+        import shutil
+        if not os.path.exists("/tmp/db.sqlite3"):
+            shutil.copy(BASE_DIR / "db.sqlite3", "/tmp/db.sqlite3")
+        DB_PATH = "/tmp/db.sqlite3"
+    else:
+        DB_PATH = BASE_DIR / "db.sqlite3"
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": DB_PATH,
         }
     }
 
